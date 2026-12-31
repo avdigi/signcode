@@ -6,6 +6,14 @@
 
 You'll need a webcam and a Sign-Speak key. When it finishes, a small window helps you add both.
 
+**Rather do it yourself?** Open Terminal, paste this and press Return. If your Mac offers to install developer tools, click Install, then paste it again.
+
+```bash
+git clone https://github.com/avdigi/aslcode ~/.aslcode-source && sh ~/.aslcode-source/scripts/install.sh && ~/.local/bin/aslcode setup
+```
+
+Then see step 6 below for how to start signing.
+
 ---
 
 ## For the AI agent doing the install

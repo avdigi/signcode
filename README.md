@@ -26,10 +26,10 @@ A small window then helps you add your Sign-Speak key, allow the camera and conn
 To do it yourself:
 
 ```bash
-sh scripts/install.sh && ~/.local/bin/aslcode setup
+git clone https://github.com/avdigi/aslcode ~/.aslcode-source && sh ~/.aslcode-source/scripts/install.sh && ~/.local/bin/aslcode setup
 ```
 
-Run the installer again to update. In Codex, approve ASL Code's hook once when it asks (**Review hooks**). Until you do, `$sign` still works, but it uses a model turn.
+To update, run `git -C ~/.aslcode-source pull`, then the installer again. In Codex, approve ASL Code's hook once when it asks (**Review hooks**). Until you do, `$sign` still works, but it uses a model turn.
 
 You can bind a key for Claude Code in `~/.claude/keybindings.json`. Running `/sign` from a key leaves what you've typed in the box:
 

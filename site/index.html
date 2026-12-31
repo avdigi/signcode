@@ -148,6 +148,16 @@ header nav .btn{min-height:40px;padding:0 18px;font-size:14px;color:#fff}
 .next li{counter-increment:n;background:none;padding:0 4px;border-radius:0;font-size:14px;line-height:1.4;display:flex;gap:8px;align-items:baseline}
 .next li::before{content:counter(n);flex:none;width:22px;height:22px;border-radius:50%;background:var(--coral,#ff6a4a);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
 @media(max-width:520px){.next{grid-template-columns:minmax(0,1fr)}}
+.self{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
+.self summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 4px;font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+.self summary::-webkit-details-marker{display:none}
+.self summary::after{content:"+";font-size:22px;font-weight:500;color:var(--soft)}
+.self[open] summary::after{content:"–"}
+.self .ask p{background:#fff;color:var(--ink);border-radius:16px;font:500 13.5px/1.6 ui-monospace,Menlo,monospace}
+.self .ask .btn{background:var(--ink);color:#fff}
+.self .next{margin:4px 0 14px}
+.self .more{margin:12px 4px 0;font-size:14px;color:var(--soft)}
+.self .more a{color:inherit;font-weight:600}
 
 /* privacy */
 .priv{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
@@ -229,8 +239,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
     <div class="install">
       <div><h2>Let your AI install it.</h2><p class="sub">Works in Claude Code and Codex.</p><ul><li>macOS 14+</li><li>Webcam</li><li>Sign-Speak key</li></ul></div>
       <div>
-        <div class="ask"><p id="ask">Install ASL Code on my Mac from https://github.com/avdigi/aslcode. Follow its INSTALL.md.</p><button class="btn main" type="button" id="copy">Copy</button></div>
+        <div class="ask"><p id="ask">Install ASL Code on my Mac from https://github.com/avdigi/aslcode. Follow its INSTALL.md.</p><button class="btn main" type="button" data-copy="ask">Copy</button></div>
         <ol class="next"><li>Copy the message.</li><li>Paste it in Claude or Codex.</li><li>Add your key in the window that opens.</li></ol>
+        <details class="self">
+          <summary>Install it yourself</summary>
+          <ol class="next"><li>Open the Terminal app.</li><li>Paste this and press Return.</li><li>Add your key in the window that opens.</li></ol>
+          <div class="ask"><p id="cmd">git clone https://github.com/avdigi/aslcode ~/.aslcode-source &amp;&amp; sh ~/.aslcode-source/scripts/install.sh &amp;&amp; ~/.local/bin/aslcode setup</p><button class="btn main" type="button" data-copy="cmd">Copy</button></div>
+          <p class="more">If your Mac offers to install developer tools, click Install, then paste it again. <a href="https://github.com/avdigi/aslcode" target="_blank" rel="noopener">See the code on GitHub</a></p>
+        </details>
       </div>
     </div>
   </div>
@@ -289,12 +305,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
   } else play();
 
   // Install card
-  $('copy').addEventListener('click', async () => {
-    const b = $('copy');
-    try { await navigator.clipboard.writeText($('ask').textContent); b.textContent = 'Copied. Now paste it.' }
-    catch { getSelection().selectAllChildren($('ask')); b.textContent = 'Press ⌘C to copy' }
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const from = $(b.dataset.copy);
+    try { await navigator.clipboard.writeText(from.textContent); b.textContent = 'Copied. Now paste it.' }
+    catch { getSelection().selectAllChildren(from); b.textContent = 'Press ⌘C to copy' }
     setTimeout(() => b.textContent = 'Copy', 2500);
-  });
+  }));
 }
 </script>
 </body>
