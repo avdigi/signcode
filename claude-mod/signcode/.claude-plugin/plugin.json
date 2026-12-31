@@ -1,6 +1,6 @@
 {
   "name": "signcode",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Sign to Claude Code in American Sign Language. Sign, click Done, and your words are in the message box; you send them.",
   "author": { "name": "SignCode contributors" },
   "license": "MIT",

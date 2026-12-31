@@ -103,7 +103,7 @@ private final class SetupWindow: NSObject, NSApplicationDelegate {
 
 private struct SetupView: View {
     @StateObject private var m = SetupModel()
-    private let coral = Color(red: 1, green: 0.42, blue: 0.29)
+    private let teal = Color(red: 0.05, green: 0.56, blue: 0.64)
     private let tick = Timer.publish(every: 1.5, on: .main, in: .common).autoconnect()   // permission may change in System Settings
 
     var body: some View {
@@ -149,7 +149,7 @@ private struct SetupView: View {
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
         .padding(28).padding(.top, 8).frame(width: 460)
-        .tint(coral)
+        .tint(teal)
         .onAppear(perform: m.look).onReceive(tick) { _ in m.look() }
     }
 
@@ -159,7 +159,7 @@ private struct SetupView: View {
     private func step<C: View>(_ n: Int, _ title: String, done: Bool, @ViewBuilder _ content: () -> C) -> some View {
         HStack(alignment: .top, spacing: 14) {
             Image(systemName: done ? "checkmark.circle.fill" : "\(n).circle.fill")
-                .font(.title2).foregroundStyle(done ? Color.green : coral).accessibilityLabel(done ? "Done" : "Step \(n)")
+                .font(.title2).foregroundStyle(done ? Color.green : teal).accessibilityLabel(done ? "Done" : "Step \(n)")
             VStack(alignment: .leading, spacing: 8) { Text(title).font(.headline); content() }.frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(16).background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 14))

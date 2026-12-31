@@ -1,4 +1,4 @@
-# Status: 30 December 2026 (v0.4.1)
+# Status: 30 December 2026 (v0.4.2)
 
 0.4.0 is 0.3.0 with a new name; the project was called ASL Code. 0.3.0 gave Codex the same start, sign, Done as Claude, and added a setup window and a one-step install. Live camera results below are from 0.2.0; the camera and Sign-Speak code hasn't changed.
 

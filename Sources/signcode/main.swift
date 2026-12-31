@@ -1,7 +1,7 @@
 import Foundation
 import SignCodeCore
 
-let version = "0.4.1"
+let version = "0.4.2"
 let usage = """
 signcode \(version): sign to Claude Code and ChatGPT Codex in American Sign Language
 

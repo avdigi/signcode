@@ -1,6 +1,6 @@
 {
   "name": "signcode",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Sign to ChatGPT Codex in American Sign Language. Sign, click Done, and your words are in the message box.",
   "author": {
     "name": "SignCode contributors"
@@ -23,7 +23,7 @@
     "defaultPrompt": [
       "$sign"
     ],
-    "brandColor": "#FF6B4A"
+    "brandColor": "#14B8B8"
   },
   "hooks": "./hooks/hooks.json"
 }
