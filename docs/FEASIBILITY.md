@@ -1,4 +1,4 @@
-# ASL Code: first research report
+# SignCode: first research report
 
 > Written before the first version, and kept for the record. Some of it is out of date, including the parts on Codex. See [ARCHITECTURE.md](ARCHITECTURE.md) for how it works now.
 
@@ -15,7 +15,7 @@ Sign-Speak has two APIs:
 | Base | `https://api.sign-speak.com/recognize-sign`, `wss://…/webrtc-socket` | `https://api.sign-speak.com/v1` |
 | Auth | `X-api-key` | `Authorization: Bearer s8k_sk_…` (`X-API-Key` is also accepted) |
 
-The docs say verbatim that "Keys from the older, unversioned Sign-Speak API don't work under `/v1`." **ASL Code targets /v1 only.** The key must be a `s8k_sk_` secret key from https://client.sign-speak.com/portal/dashboard.
+The docs say verbatim that "Keys from the older, unversioned Sign-Speak API don't work under `/v1`." **SignCode targets /v1 only.** The key must be a `s8k_sk_` secret key from https://client.sign-speak.com/portal/dashboard.
 
 ### Capabilities (verified from the specs)
 | Capability | Finding |
@@ -31,12 +31,12 @@ The docs say verbatim that "Keys from the older, unversioned Sign-Speak API don'
 | REST fallback | `POST /v1/sign/translations {model, input:{data,mime_type}|{file_id}|{url}, hint}` → 202 `queued` → poll `GET /v1/sign/translations/{id}` (or use a webhook). Inline data can be up to 100 MB. |
 | Limits | 600 req/min per account. Rolling 30-day input-seconds quota. **2 live realtime sessions per account** by default, 20 waiting, and a 10-minute wait timeout. No session length limit. |
 | Pricing | Billed in input seconds. **No public per-second price.** The release notes say Iris is "no extra cost" for Dec 2026. |
-| SDKs | A React/React Native SDK is mentioned. No npm/PyPI package name is published. **ASL Code uses the HTTP/WebRTC APIs directly.** |
+| SDKs | A React/React Native SDK is mentioned. No npm/PyPI package name is published. **SignCode uses the HTTP/WebRTC APIs directly.** |
 
 ### Privacy and terms (to disclose to users)
 - The privacy policy keeps personal information "in perpetuity … while we have a business need". Uploaded content may be used to train Sign-Speak's own models (EULA §7.1 grants a perpetual licence). **No training opt-out is documented.** A deleted file's bytes are purged within 14 days.
-- Secret keys are meant for servers ("Never put them in a browser or mobile app"). ASL Code keeps the secret key in the macOS Keychain inside a native process and passes only the short-lived `s8k_cs_` client secret to the WebRTC layer.
-- EULA §5.1 restricts the *Service* to "personal, non-commercial purposes". It is unclear whether that covers the /v1 API. ASL Code is a BYO-key client and does not redistribute Sign-Speak. **Commercial distribution needs written confirmation from Sign-Speak**, which is an open blocker for distribution and not for development.
+- Secret keys are meant for servers ("Never put them in a browser or mobile app"). SignCode keeps the secret key in the macOS Keychain inside a native process and passes only the short-lived `s8k_cs_` client secret to the WebRTC layer.
+- EULA §5.1 restricts the *Service* to "personal, non-commercial purposes". It is unclear whether that covers the /v1 API. SignCode is a BYO-key client and does not redistribute Sign-Speak. **Commercial distribution needs written confirmation from Sign-Speak**, which is an open blocker for distribution and not for development.
 
 ## 2. OpenAI Codex CLI (source traced at `codex-rs/tui`)
 
@@ -46,7 +46,7 @@ The docs say verbatim that "Keys from the older, unversioned Sign-Speak API don'
   2. It runs `$VISUAL`/`$EDITOR` with the terminal handed over (`TerminalHandoff::KeepScreen`).
   3. It calls `apply_external_edit(text.trim_end())`, which **replaces the composer contents and does not submit**.
 
-  This is a documented, stable user-facing contract. A `aslcode-edit` program set as `VISUAL` can show live captions, append the confirmed translation to the seed, and return. Typed text is preserved because it arrives as the seed.
+  This is a documented, stable user-facing contract. A `signcode-edit` program set as `VISUAL` can show live captions, append the confirmed translation to the seed, and return. Typed text is preserved because it arrives as the seed.
 - **Tier 2 upstream path (later):** add `SlashCommand::Sign`, which runs the same engine and inserts at the cursor through the composer's existing insert path. The patch would be small and isolated, and its PR could reuse the engine's JSON-lines protocol.
 - **Codex Desktop** is not installed here and its source is not public. It is deferred to the Tier 3 accessibility bridge.
 
@@ -61,7 +61,7 @@ The docs say verbatim that "Keys from the older, unversioned Sign-Speak API don'
 | **Mods** (`$.prompt.fill`) | **Yes, and documented.** "Puts `input.text` in the prompt box as the draft, by `mode`: `replace`, `append`, `insert` at the cursor." `$.prompt.read()` returns `{text, cursor}`. A mod can also add a `/sign` command (bindable with `command:sign`), draw an `AbovePrompt` band (recording indicator, interim text, Stop button), and host the engine with `$.process.open/read/send/close`. |
 | External editor (Ctrl+G) | It exists (`chat:externalEditor`). Return semantics are **UNVERIFIED** in the docs, so it is used as a fallback only. |
 
-**Claude Code integration = a ASL Code mod.** This is Tier 2, the most native option available. It uses documented APIs and no fork, and the native composer, submission, permissions and account are untouched.
+**Claude Code integration = a SignCode mod.** This is Tier 2, the most native option available. It uses documented APIs and no fork, and the native composer, submission, permissions and account are untouched.
 
 ## 4. Prior art (all exist, all MIT except Codex Apache-2.0)
 | Repo | Takeaway |
@@ -76,17 +76,17 @@ No code is copied. These repos inform patterns only.
 ## 5. Decision
 
 ```
-             ┌───────────── ASL Code Engine (Swift, macOS, no 3rd-party deps) ─────────────┐
+             ┌───────────── SignCode Engine (Swift, macOS, no 3rd-party deps) ─────────────┐
  Keychain ──►│ SignSpeakProvider: mint client secret (native) ─► WKWebView WebRTC peer      │
  Camera  ───►│   (getUserMedia, audio transceiver + video track, data channel events)       │
              │ TranscriptAssembler: commits only newly-`final` segments (dedupe by seg id) │
              │ JSON-lines protocol on stdout/stdin: state | interim | commit | error | end │
              └───────────────▲───────────────────────────────────▲──────────────────────────┘
                              │                                   │
-            Claude Code mod (/sign, band, $.prompt.fill)   aslcode-edit ($VISUAL for Codex Ctrl+G)
+            Claude Code mod (/sign, band, $.prompt.fill)   signcode-edit ($VISUAL for Codex Ctrl+G)
 ```
 
-- **Engine** is a small LSUIElement `.app` (its own camera permission prompt, "ASL Code would like to access the camera"). It is launched on demand, shows a compact preview panel while recording that serves as the visible indicator, and exits when the session ends. There is no resident daemon.
+- **Engine** is a small LSUIElement `.app` (its own camera permission prompt, "SignCode would like to access the camera"). It is launched on demand, shows a compact preview panel while recording that serves as the visible indicator, and exits when the session ends. There is no resident daemon.
 - **Why WKWebView for WebRTC:** the system WebKit stack provides WebRTC, so no Electron and no vendored libwebrtc are needed. The secret key never enters the web content.
 - **REST fallback:** record a clip with AVFoundation, then `POST /v1/sign/translations` with `hint` built from the personal technical dictionary. This mode is also the only one where vocabulary hints reach the recognizer.
 - **Never auto-submit.** Sign activity detection and pauses only commit text into the draft.

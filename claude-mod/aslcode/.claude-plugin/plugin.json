@@ -1,8 +1,0 @@
-{
-  "name": "aslcode",
-  "version": "0.3.0",
-  "description": "Sign to Claude Code in American Sign Language. Sign, click Done, and your words are in the message box; you send them.",
-  "author": { "name": "ASL Code contributors" },
-  "license": "MIT",
-  "types": "./types/index.d.ts"
-}

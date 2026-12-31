@@ -2,25 +2,25 @@
 import PackageDescription
 
 let package = Package(
-    name: "ASLCode",
+    name: "SignCode",
     platforms: [.macOS(.v14)],
     products: [
-        .executable(name: "aslcode", targets: ["aslcode"]),
-        .library(name: "ASLCodeCore", targets: ["ASLCodeCore"]),
+        .executable(name: "signcode", targets: ["signcode"]),
+        .library(name: "SignCodeCore", targets: ["SignCodeCore"]),
     ],
     targets: [
         // Everything that decides: transcript, session state machine, Sign-Speak
         // adapter, wire protocol. No camera, windows or clock.
-        .target(name: "ASLCodeCore"),
+        .target(name: "SignCodeCore"),
         // One binary, two roles: the command Claude Code runs, and (inside
-        // ASL Code.app) the camera window.
+        // SignCode.app) the camera window.
         .executableTarget(
-            name: "aslcode",
-            dependencies: ["ASLCodeCore"]
+            name: "signcode",
+            dependencies: ["SignCodeCore"]
         ),
         .testTarget(
-            name: "ASLCodeCoreTests",
-            dependencies: ["ASLCodeCore"],
+            name: "SignCodeCoreTests",
+            dependencies: ["SignCodeCore"],
             exclude: ["Fixtures"]
         ),
     ]

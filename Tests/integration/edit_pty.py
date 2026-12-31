@@ -1,6 +1,6 @@
-"""Drives `aslcode edit FILE` in a pseudo-terminal, as Codex's Ctrl+G does.
+"""Drives `signcode edit FILE` in a pseudo-terminal, as Codex's Ctrl+G does.
 
-Usage: python3 -I tests/integration/edit_pty.py <aslcode-binary> <scenario>
+Usage: python3 -I tests/integration/edit_pty.py <signcode-binary> <scenario>
 Scenarios that never touch the camera: esc-at-menu, editor-fallback.
 Scenario `live <seconds>` starts a real session, waits, presses Enter.
 """
@@ -41,7 +41,7 @@ if __name__ == "__main__":
         st, text, _ = run(binary, [(1.0, b"\x1b")])
         assert st == 0 and text == seed, (st, text); print("ok esc-at-menu: exit 0, draft unchanged")
     elif scenario == "editor-fallback":
-        st, text, _ = run(binary, [(1.0, b"e")], {"ASLCODE_FALLBACK_EDITOR": "/usr/bin/sed -i '' s/parser/lexer/"})
+        st, text, _ = run(binary, [(1.0, b"e")], {"SIGNCODE_FALLBACK_EDITOR": "/usr/bin/sed -i '' s/parser/lexer/"})
         assert st == 0 and text == "Refactor the lexer and ", (st, text); print("ok editor-fallback: real editor ran on the draft")
     elif scenario == "cancel-live":
         st, text, screen = run(binary, [(1.0, b" "), (8.0, b"\x1b")])

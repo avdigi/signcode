@@ -1,6 +1,6 @@
-# Status: 30 December 2026 (v0.3.0)
+# Status: 30 December 2026 (v0.4.0)
 
-0.3.0 gives Codex the same start, sign, Done as Claude, and adds a setup window and a one-step install. Live camera results below are from 0.2.0; the camera and Sign-Speak code hasn't changed.
+0.4.0 is 0.3.0 with a new name; the project was called ASL Code. 0.3.0 gave Codex the same start, sign, Done as Claude, and added a setup window and a one-step install. Live camera results below are from 0.2.0; the camera and Sign-Speak code hasn't changed.
 
 ## Tested
 | What | How | Result |
@@ -26,7 +26,7 @@ Camera start took 0.9–1.5 s after launch, and up to 6 s while this Mac was ver
 - **Installing on someone else's Mac,** including saving a new key and allowing the camera from the setup window.
 
 ## Limits
-- Sign-Speak gives one confidence for a whole message, none per word. Underlined words are ASL Code's own estimate.
+- Sign-Speak gives one confidence for a whole message, none per word. Underlined words are SignCode's own estimate.
 - Continuous recognition is a Sign-Speak preview and may change.
 - Each person builds the app on their own Mac. A ready-made download needs an Apple Developer ID and notarization, or macOS blocks it.
 - Codex: text replaces what's in the message box. The link to an existing chat isn't documented by OpenAI and could change.

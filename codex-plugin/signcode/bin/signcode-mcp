@@ -1,0 +1,3 @@
+#!/bin/sh
+# Starts SignCode's MCP server (installed by SignCode's scripts/install.sh).
+exec "${SIGNCODE_BIN:-$HOME/.local/bin/signcode}" mcp

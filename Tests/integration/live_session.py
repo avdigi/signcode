@@ -1,6 +1,6 @@
 """Runs one real signing session and prints what the host would receive.
 
-  python3 -I Tests/integration/live_session.py <aslcode> <seconds> [stop|cancel|close-stdin]
+  python3 -I Tests/integration/live_session.py <signcode> <seconds> [stop|cancel|close-stdin]
 
 Turns the camera on. Exits non-zero if the camera or app is left running.
 """
@@ -22,7 +22,7 @@ else: p.stdin.write(json.dumps({"type": how}) + "\n"); p.stdin.flush()
 try: p.wait(60)
 except subprocess.TimeoutExpired: p.kill(); sys.exit("FAILED: session never ended")
 r.join(3); time.sleep(1)
-left = subprocess.run(["pgrep", "-f", "ASL Code.app/Contents/MacOS/aslcode agent"], capture_output=True, text=True).stdout.split()
+left = subprocess.run(["pgrep", "-f", "SignCode.app/Contents/MacOS/signcode agent"], capture_output=True, text=True).stdout.split()
 kinds = [e["type"] for _, e in seen]
 assert kinds and kinds[-1] == "ended", "no 'ended' event"
 assert not left, f"camera process still running: {left}"

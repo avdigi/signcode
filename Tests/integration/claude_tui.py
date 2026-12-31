@@ -1,4 +1,4 @@
-"""Drives the real Claude Code terminal app with the ASL Code mod loaded.
+"""Drives the real Claude Code terminal app with the SignCode mod loaded.
 
   python3 -I tests/integration/claude_tui.py <claude-binary> <mod-folder> [scenario ...]
 
@@ -6,7 +6,7 @@ The camera helper and the model are stand-ins (no camera, no network, no cost),
 and Claude Code runs on a throwaway config. What's checked is what the model
 would really receive after the person presses Enter.
 
-The extra scenario `real-camera` uses the installed ASL Code app instead: it turns
+The extra scenario `real-camera` uses the installed SignCode app instead: it turns
 the camera on for a few seconds and connects to Sign-Speak.
 """
 import http.server, json, os, pty, re, select, shutil, signal, struct, subprocess, sys, tempfile, termios, fcntl, threading, time
@@ -33,7 +33,7 @@ log.write("exit\n")
 '''
 
 RECORDER = '''#!/bin/sh
-"$HOME/.local/bin/aslcode" "$@" | /usr/bin/tee -a "$ASL_TEST_LOG"
+"$HOME/.local/bin/signcode" "$@" | /usr/bin/tee -a "$ASL_TEST_LOG"
 '''
 
 class Model(http.server.BaseHTTPRequestHandler):
@@ -64,7 +64,7 @@ class Model(http.server.BaseHTTPRequestHandler):
 
 class Claude:
     def __init__(self, binary, mod, port, helper_path=None):
-        self.dir = tempfile.mkdtemp(prefix="aslcode-tui-")
+        self.dir = tempfile.mkdtemp(prefix="signcode-tui-")
         work = os.path.realpath(os.path.join(self.dir, "work")); cfg = os.path.join(self.dir, "cfg"); os.makedirs(work); os.makedirs(cfg)
         helper = os.path.join(self.dir, "helper"); open(helper, "w").write(RECORDER if helper_path else HELPER); os.chmod(helper, 0o755)
         self.log = os.path.join(self.dir, "log"); open(self.log, "w").close()
@@ -72,7 +72,7 @@ class Claude:
         json.dump({"hasCompletedOnboarding": True, "theme": "dark", "customApiKeyResponses": {"approved": [key[-20:]], "rejected": []},
                    "projects": {work: {"hasTrustDialogAccepted": True, "hasCompletedProjectOnboarding": True}}}, open(os.path.join(cfg, ".claude.json"), "w"))
         env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE", "ANTHROPIC"))}
-        env.update(CLAUDE_CONFIG_DIR=cfg, ANTHROPIC_API_KEY=key, ANTHROPIC_BASE_URL=f"http://127.0.0.1:{port}", ASLCODE_BIN=helper, ASL_TEST_LOG=self.log,
+        env.update(CLAUDE_CONFIG_DIR=cfg, ANTHROPIC_API_KEY=key, ANTHROPIC_BASE_URL=f"http://127.0.0.1:{port}", SIGNCODE_BIN=helper, ASL_TEST_LOG=self.log,
                    DISABLE_AUTOUPDATER="1", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1", TERM="xterm-256color")
         self.pid, self.fd = pty.fork()
         if self.pid == 0:
@@ -123,7 +123,7 @@ def real_camera(c):
     """The installed app, for real: camera on, connected, Done, camera off. Nobody needs to sign."""
     c.type("/sign"); c.type("\r"); raw = lambda: open(c.log).read()
     c.wait(lambda: '"signing"' in raw(), 40); c.pump(3); c.type("/sign"); c.type("\r")
-    c.wait(lambda: not subprocess.run(["pgrep", "-f", "ASL Code.app/Contents/MacOS/aslcode"], capture_output=True).stdout, 50)
+    c.wait(lambda: not subprocess.run(["pgrep", "-f", "SignCode.app/Contents/MacOS/signcode"], capture_output=True).stdout, 50)
     assert '"camera_off"' in raw() and '"ended"' in raw() and not Model.prompts, (raw(), Model.prompts)
     print(raw())
 SCENARIOS = {"send": sign_and_send, "add": add_to_it}

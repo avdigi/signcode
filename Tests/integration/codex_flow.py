@@ -2,7 +2,7 @@
 
   swift build && python3 -I tests/integration/codex_flow.py <codex-binary> [hook|tool|direct ...]
 
-direct: ASL Code's hook and MCP server on their own.
+direct: SignCode's hook and MCP server on their own.
 hook:   the real Codex, plugin installed in a throwaway home, hook approved.
         `$sign` must not reach the model.
 tool:   the same, hook not approved: the model calls `listen`.
@@ -12,7 +12,7 @@ Nothing here opens the Codex app: the link it would open is written to a file.
 """
 import http.server, json, os, pathlib, shutil, subprocess, sys, tempfile, threading, time, urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BIN = ROOT / ".build/debug/aslcode"
+BIN = ROOT / ".build/debug/signcode"
 CHAT = "019b3c52-1a2b-7c3d-8e4f-0123456789ab"
 CAMERA = r'''#!/usr/bin/python3 -I
 import json, os, select, sys, time
@@ -31,10 +31,10 @@ FULL = "Fix the login bug & add 1+1 tests."
 
 class Home:
     def __init__(s, done=True):
-        s.dir = pathlib.Path(os.path.realpath(tempfile.mkdtemp(prefix="aslcode-codex-"))); (s.dir / ".local/bin").mkdir(parents=True); (s.dir / "work").mkdir(); (s.dir / "tmp").mkdir()
+        s.dir = pathlib.Path(os.path.realpath(tempfile.mkdtemp(prefix="signcode-codex-"))); (s.dir / ".local/bin").mkdir(parents=True); (s.dir / "work").mkdir(); (s.dir / "tmp").mkdir()
         cam = s.dir / "camera.py"; cam.write_text(CAMERA); cam.chmod(0o755); s.link = s.dir / "link"
-        w = s.dir / ".local/bin/aslcode"          # Codex passes few variables on to an MCP server
-        w.write_text(f'#!/bin/sh\nexport HOME="{s.dir}" TMPDIR="{s.dir}/tmp/" ASLCODE_TEST_SESSION="{cam}" ASLCODE_TEST_LINK_FILE="{s.link}"\nexec "{BIN}" "$@"\n'); w.chmod(0o755)
+        w = s.dir / ".local/bin/signcode"          # Codex passes few variables on to an MCP server
+        w.write_text(f'#!/bin/sh\nexport HOME="{s.dir}" TMPDIR="{s.dir}/tmp/" SIGNCODE_TEST_SESSION="{cam}" SIGNCODE_TEST_LINK_FILE="{s.link}"\nexec "{BIN}" "$@"\n'); w.chmod(0o755)
         if done: (s.dir / "press-done").touch()
         s.bin = str(w)
         s.env = {k: v for k, v in os.environ.items() if not k.startswith(("CODEX", "OPENAI"))} | {"HOME": str(s.dir), "CODEX_HOME": str(s.dir / ".codex")}
@@ -68,7 +68,7 @@ def direct():
     try:
         p = subprocess.Popen([h.bin, "mcp"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
         def ask(i, m, **q): p.stdin.write(json.dumps({"jsonrpc": "2.0", "id": i, "method": m, "params": q}) + "\n"); p.stdin.flush()
-        ask(1, "initialize", protocolVersion="2025-06-18"); assert json.loads(p.stdout.readline())["result"]["serverInfo"]["name"] == "aslcode"
+        ask(1, "initialize", protocolVersion="2025-06-18"); assert json.loads(p.stdout.readline())["result"]["serverInfo"]["name"] == "signcode"
         ask(2, "tools/call", name="listen", arguments={}); time.sleep(1)
         ask(3, "tools/call", name="listen", arguments={}); r = json.loads(p.stdout.readline()); assert r["id"] == 3 and r["result"]["isError"], r
         p.stdin.write('{"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":2}}\n'); p.stdin.flush(); time.sleep(1)
@@ -103,7 +103,7 @@ def real(codex, approved):
         run = lambda *a, t=40: subprocess.run([codex, *a], env=h.env, cwd=h.dir / "work", text=True, capture_output=True, stdin=subprocess.DEVNULL, timeout=t)
         shutil.copytree(ROOT / "codex-plugin", h.dir / "plugin")
         r = run("plugin", "marketplace", "add", str(h.dir / "plugin")); assert r.returncode == 0, r
-        r = run("plugin", "add", "aslcode@aslcode"); assert r.returncode == 0, r
+        r = run("plugin", "add", "signcode@signcode"); assert r.returncode == 0, r
         r = run("exec", "--skip-git-repo-check", "--json", *(["--dangerously-bypass-hook-trust"] if approved else []), "$sign")
         out = r.stdout[-1500:] + r.stderr[-1500:]
         try: chat, text = h.placed(10)

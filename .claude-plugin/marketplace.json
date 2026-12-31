@@ -1,7 +1,7 @@
 {
-  "name": "aslcode",
-  "owner": { "name": "ASL Code contributors" },
+  "name": "signcode",
+  "owner": { "name": "SignCode contributors" },
   "plugins": [
-    { "name": "aslcode", "source": "./claude-mod/aslcode", "description": "ASL input for Claude Code via Sign-Speak" }
+    { "name": "signcode", "source": "./claude-mod/signcode", "description": "ASL input for Claude Code via Sign-Speak" }
   ]
 }

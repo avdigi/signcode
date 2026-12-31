@@ -1,4 +1,4 @@
-# ASL Code
+# SignCode
 
 Sign to Claude Code and Codex in American Sign Language. The English, by [Sign-Speak](https://www.sign-speak.com), goes into the app's own message box. You check it and send it.
 
@@ -13,23 +13,23 @@ The camera turns off and your text goes into the message box. The words are Sign
 
 - **Claude Code:** text goes after anything already in the box. Underlined words are ones Sign-Speak kept changing. Typing `/sign` replaces a draft, so use the button if you have one.
 - **Codex:** text replaces what's in the box. To keep something you've typed, put it after the command: `$sign In auth.ts,`.
-- **Codex terminal app:** press Ctrl+G. First add `export VISUAL="$HOME/.local/bin/aslcode-edit"` to your shell profile.
+- **Codex terminal app:** press Ctrl+G. First add `export VISUAL="$HOME/.local/bin/signcode-edit"` to your shell profile.
 
 ## Install (macOS 14+)
 
 Paste this into Claude Code or Codex:
 
-> Install ASL Code on my Mac from https://github.com/avdigi/aslcode. Follow its INSTALL.md.
+> Install SignCode on my Mac from https://github.com/avdigi/signcode. Follow its INSTALL.md.
 
-A small window then helps you add your Sign-Speak key, allow the camera and connect your apps. Open **ASL Code** in your Applications folder to see it again.
+A small window then helps you add your Sign-Speak key, allow the camera and connect your apps. Open **SignCode** in your Applications folder to see it again.
 
 To do it yourself:
 
 ```bash
-git clone https://github.com/avdigi/aslcode ~/.aslcode-source && sh ~/.aslcode-source/scripts/install.sh && ~/.local/bin/aslcode setup
+git clone https://github.com/avdigi/signcode ~/.signcode-source && sh ~/.signcode-source/scripts/install.sh && ~/.local/bin/signcode setup
 ```
 
-To update, run `git -C ~/.aslcode-source pull`, then the installer again. In Codex, approve ASL Code's hook once when it asks (**Review hooks**). Until you do, `$sign` still works, but it uses a model turn.
+To update, run `git -C ~/.signcode-source pull`, then the installer again. In Codex, approve SignCode's hook once when it asks (**Review hooks**). Until you do, `$sign` still works, but it uses a model turn.
 
 You can bind a key for Claude Code in `~/.claude/keybindings.json`. Running `/sign` from a key leaves what you've typed in the box:
 
@@ -37,7 +37,7 @@ You can bind a key for Claude Code in `~/.claude/keybindings.json`. Running `/si
 { "bindings": [ { "context": "Chat", "bindings": { "ctrl+alt+s": "command:sign" } } ] }
 ```
 
-Check everything with `aslcode doctor`.
+Check everything with `signcode doctor`.
 
 ## Uninstall
 
@@ -48,7 +48,7 @@ sh scripts/uninstall.sh --purge-config --forget-key
 
 ## Configure
 
-`~/Library/Application Support/ASL Code/config.json`:
+`~/Library/Application Support/SignCode/config.json`:
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -60,24 +60,24 @@ sh scripts/uninstall.sh --purge-config --forget-key
 | `show_preview` | `true` | Camera preview in the panel |
 | `idle_stop_ms` | `60000` | Camera off after this long without signs |
 | `finish_timeout_ms` | `45000` | How long to wait for the final text after Done |
-| `debug_events` | `false` | Write recognized text, but no video, to `~/Library/Logs/ASL Code/` to diagnose problems |
+| `debug_events` | `false` | Write recognized text, but no video, to `~/Library/Logs/SignCode/` to diagnose problems |
 | `max_video_kbps` | `1500` | Video bitrate ceiling. The stream starts near 1 Mbps rather than WebRTC's usual 250 kbps |
 
 
 ## Privacy
 
-Video is captured only while you're signing. It is streamed to Sign-Speak and never saved by ASL Code. Sign-Speak's own policy allows them to use content to improve and train their models. Read [docs/PRIVACY.md](docs/PRIVACY.md) before use.
+Video is captured only while you're signing. It is streamed to Sign-Speak and never saved by SignCode. Sign-Speak's own policy allows them to use content to improve and train their models. Read [docs/PRIVACY.md](docs/PRIVACY.md) before use.
 
 ## Develop
 
 ```bash
 swift test                                   # engine unit tests, including a recorded live session replay
-claude plugin test claude-mod/aslcode       # Claude Code mod tests against the real engine test kit
+claude plugin test claude-mod/signcode       # Claude Code mod tests against the real engine test kit
 python3 -I tests/integration/codex_flow.py <codex-binary>      # signing in the real Codex, stand-in camera and model
 python3 -I tests/integration/connect.py codex <codex-binary>   # connecting and removing, in a throwaway home
-python3 -I tests/integration/claude_tui.py "$(command -v claude)" claude-mod/aslcode   # the mod in the real terminal app
-python3 -I tests/integration/live_session.py ~/.local/bin/aslcode 9 stop              # real camera
-scripts/build-app.sh                         # build/ASL Code.app
+python3 -I tests/integration/claude_tui.py "$(command -v claude)" claude-mod/signcode   # the mod in the real terminal app
+python3 -I tests/integration/live_session.py ~/.local/bin/signcode 9 stop              # real camera
+scripts/build-app.sh                         # build/SignCode.app
 ```
 
 More documentation:

@@ -1,4 +1,4 @@
-# `aslcode session` wire protocol (v2)
+# `signcode session` wire protocol (v2)
 
 One JSON object per line. Unknown fields and unknown `type`s must be ignored.
 
@@ -15,7 +15,7 @@ One JSON object per line. Unknown fields and unknown `type`s must be ignored.
 
 - `locked`: settled words, exactly as Sign-Speak wrote them.
 - `tentative`: words still being worked out. They may change.
-- `uncertain`: words in `locked` that kept changing before they settled. This is ASL Code's own estimate; Sign-Speak gives one confidence for a whole utterance and none per word.
+- `uncertain`: words in `locked` that kept changing before they settled. This is SignCode's own estimate; Sign-Speak gives one confidence for a whole utterance and none per word.
 - `final`: nothing more is coming.
 - `unconfirmed`: Sign-Speak never settled the last words (it took too long, or the connection dropped). They're kept, and the host should ask for a check.
 
@@ -24,4 +24,4 @@ One JSON object per line. Unknown fields and unknown `type`s must be ignored.
 - `{"type":"cancel","v":2}`: camera off, end now. Unsettled words are dropped.
 - Closing stdin, or SIGINT, SIGTERM or SIGHUP, is the same as `cancel`.
 
-Error codes from ASL Code: `no_api_key`, `not_installed`, `launch_failed`, `agent_timeout`, `agent_exited`, `camera_denied`, `no_camera`, `camera_failed`, `camera_lost`, `camera_page_crashed`, `webrtc_failed`, `connection_failed`, `connection_lost`, `network`, `idle`. Sign-Speak's own codes pass through unchanged.
+Error codes from SignCode: `no_api_key`, `not_installed`, `launch_failed`, `agent_timeout`, `agent_exited`, `camera_denied`, `no_camera`, `camera_failed`, `camera_lost`, `camera_page_crashed`, `webrtc_failed`, `connection_failed`, `connection_lost`, `network`, `idle`. Sign-Speak's own codes pass through unchanged.

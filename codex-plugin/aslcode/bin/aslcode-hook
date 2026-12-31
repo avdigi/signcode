@@ -1,6 +1,0 @@
-#!/bin/sh
-# Codex runs this for each message. Only `$sign` is acted on. If ASL Code isn't
-# installed, or anything goes wrong, the message goes through as usual.
-BIN="${ASLCODE_BIN:-$HOME/.local/bin/aslcode}"
-[ -x "$BIN" ] || exit 0
-exec "$BIN" codex-hook

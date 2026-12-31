@@ -1,0 +1,6 @@
+#!/bin/sh
+# Codex runs this for each message. Only `$sign` is acted on. If SignCode isn't
+# installed, or anything goes wrong, the message goes through as usual.
+BIN="${SIGNCODE_BIN:-$HOME/.local/bin/signcode}"
+[ -x "$BIN" ] || exit 0
+exec "$BIN" codex-hook
