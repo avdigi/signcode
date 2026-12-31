@@ -1,0 +1,3 @@
+#!/bin/sh
+# Starts ASL Code's MCP server (installed by ASL Code's scripts/install.sh).
+exec "${ASLCODE_BIN:-$HOME/.local/bin/aslcode}" mcp

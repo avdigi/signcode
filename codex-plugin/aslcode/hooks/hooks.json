@@ -1,0 +1,8 @@
+{
+  "description": "Starts signing when you send $sign. Every other message passes through unread and unchanged.",
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "\"${PLUGIN_ROOT}/bin/aslcode-hook\"", "timeout": 15 } ] }
+    ]
+  }
+}

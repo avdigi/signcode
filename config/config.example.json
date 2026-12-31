@@ -1,0 +1,12 @@
+{
+  "model": "iris.5.view",
+  "interim_model": "iris.5.glimpse",
+  "continuous": true,
+  "eagerness": "balanced",
+  "fps": 30,
+  "show_preview": true,
+  "max_video_kbps": 1500,
+  "idle_stop_ms": 60000,
+  "finish_timeout_ms": 45000,
+  "debug_events": false
+}

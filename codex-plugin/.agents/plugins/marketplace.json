@@ -1,0 +1,8 @@
+{
+  "name": "aslcode",
+  "interface": { "displayName": "ASL Code" },
+  "plugins": [
+    { "name": "aslcode", "source": { "source": "local", "path": "./aslcode" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" }, "category": "Accessibility" }
+  ]
+}

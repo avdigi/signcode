@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "aslcode": {
+      "command": "./bin/aslcode-mcp",
+      "args": [],
+      "cwd": ".",
+      "tool_timeout_sec": 1000,
+      "startup_timeout_sec": 20
+    }
+  }
+}

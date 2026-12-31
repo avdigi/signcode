@@ -1,0 +1,29 @@
+{
+  "name": "aslcode",
+  "version": "0.3.0",
+  "description": "Sign to Codex in American Sign Language. Sign, click Done, and your words are in the message box.",
+  "author": {
+    "name": "ASL Code contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "asl",
+    "sign language",
+    "accessibility",
+    "input"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ASL Code",
+    "shortDescription": "Sign your message in ASL",
+    "longDescription": "Send $sign, sign to your webcam, and click Done. Sign-Speak translates your American Sign Language, and your words go into the message box for you to check and send. Video goes to Sign-Speak only while the camera is on.",
+    "developerName": "ASL Code contributors",
+    "category": "Accessibility",
+    "defaultPrompt": [
+      "$sign"
+    ],
+    "brandColor": "#FF6B4A"
+  },
+  "hooks": "./hooks/hooks.json"
+}

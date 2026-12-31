@@ -1,0 +1,4 @@
+.build/
+build/
+*.xcresult
+.DS_Store

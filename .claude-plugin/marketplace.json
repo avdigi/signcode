@@ -1,0 +1,7 @@
+{
+  "name": "aslcode",
+  "owner": { "name": "ASL Code contributors" },
+  "plugins": [
+    { "name": "aslcode", "source": "./claude-mod/aslcode", "description": "ASL input for Claude Code via Sign-Speak" }
+  ]
+}
