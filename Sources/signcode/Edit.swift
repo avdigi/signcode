@@ -21,7 +21,7 @@ func runEdit(arguments: [String]) -> Int32 {
         tty.draw(["SignCode — ASL input for this prompt", "",
                   "  Space  start signing (camera on, video sent to Sign-Speak)",
                   "  e      open a text editor instead",
-                  "  Esc    back to Codex, prompt unchanged"])
+                  "  Esc    back to ChatGPT Codex, prompt unchanged"])
         loop: while true {
             switch tty.readKey() {
             case .char(" "), .char("s"), .enter: break loop
@@ -165,7 +165,7 @@ final class EditSession {
         if ended {
             lines.append("Enter  keep \(signed.isEmpty ? "(nothing translated)" : "translated text") · e  edit in text editor · Esc  discard")
         } else {
-            lines.append("Enter  done — put it in the Codex prompt (not sent) · Esc  cancel")
+            lines.append("Enter  done — put it in the ChatGPT Codex prompt (not sent) · Esc  cancel")
         }
         tty.draw(lines)
     }

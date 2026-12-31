@@ -112,7 +112,7 @@ private struct SetupView: View {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 60, height: 60).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Welcome to SignCode").font(.title2.bold())
-                    Text("Sign to Claude Code and Codex.").foregroundStyle(.secondary)
+                    Text("Sign to Claude Code and ChatGPT Codex.").foregroundStyle(.secondary)
                 }
             }.padding(.bottom, 4)
 

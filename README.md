@@ -1,9 +1,9 @@
 # SignCode
 
-Sign to Claude Code and Codex in American Sign Language. The English, by [Sign-Speak](https://www.sign-speak.com), goes into the app's own message box. You check it and send it.
+Sign to Claude Code and ChatGPT Codex in American Sign Language. The English, by [Sign-Speak](https://www.sign-speak.com), goes into the app's own message box. You check it and send it.
 
 ## Use
-| | Claude Code | Codex app |
+| | Claude Code | ChatGPT Codex app |
 |---|---|---|
 | **Start** | Click the hands button, or type `/sign` | Type `$sign` and send it |
 | **Sign** | Your words show as you go | Your words show in the camera window |
@@ -12,12 +12,12 @@ Sign to Claude Code and Codex in American Sign Language. The English, by [Sign-S
 The camera turns off and your text goes into the message box. The words are Sign-Speak's, unchanged. Nothing is sent unless you send it.
 
 - **Claude Code:** text goes after anything already in the box. Underlined words are ones Sign-Speak kept changing. Typing `/sign` replaces a draft, so use the button if you have one.
-- **Codex:** text replaces what's in the box. To keep something you've typed, put it after the command: `$sign In auth.ts,`.
-- **Codex terminal app:** press Ctrl+G. First add `export VISUAL="$HOME/.local/bin/signcode-edit"` to your shell profile.
+- **ChatGPT Codex:** text replaces what's in the box. To keep something you've typed, put it after the command: `$sign In auth.ts,`.
+- **ChatGPT Codex terminal app:** press Ctrl+G. First add `export VISUAL="$HOME/.local/bin/signcode-edit"` to your shell profile.
 
 ## Install (macOS 14+)
 
-Paste this into Claude Code or Codex:
+Paste this into Claude Code or ChatGPT Codex:
 
 > Install SignCode on my Mac from https://github.com/avdigi/signcode. Follow its INSTALL.md.
 
@@ -29,7 +29,7 @@ To do it yourself:
 git clone https://github.com/avdigi/signcode ~/.signcode-source && sh ~/.signcode-source/scripts/install.sh && ~/.local/bin/signcode setup
 ```
 
-To update, run `git -C ~/.signcode-source pull`, then the installer again. In Codex, approve SignCode's hook once when it asks (**Review hooks**). Until you do, `$sign` still works, but it uses a model turn.
+To update, run `git -C ~/.signcode-source pull`, then the installer again. In ChatGPT Codex, approve SignCode's hook once when it asks (**Review hooks**). Until you do, `$sign` still works, but it uses a model turn.
 
 You can bind a key for Claude Code in `~/.claude/keybindings.json`. Running `/sign` from a key leaves what you've typed in the box:
 
@@ -73,7 +73,7 @@ Video is captured only while you're signing. It is streamed to Sign-Speak and ne
 ```bash
 swift test                                   # engine unit tests, including a recorded live session replay
 claude plugin test claude-mod/signcode       # Claude Code mod tests against the real engine test kit
-python3 -I tests/integration/codex_flow.py <codex-binary>      # signing in the real Codex, stand-in camera and model
+python3 -I tests/integration/codex_flow.py <codex-binary>      # signing in the real ChatGPT Codex, stand-in camera and model
 python3 -I tests/integration/connect.py codex <codex-binary>   # connecting and removing, in a throwaway home
 python3 -I tests/integration/claude_tui.py "$(command -v claude)" claude-mod/signcode   # the mod in the real terminal app
 python3 -I tests/integration/live_session.py ~/.local/bin/signcode 9 stop              # real camera

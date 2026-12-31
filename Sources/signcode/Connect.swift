@@ -7,7 +7,7 @@ import SignCodeCore
 enum Host: String, CaseIterable {
     case claude, codex
 
-    var name: String { self == .claude ? "Claude Code" : "Codex" }
+    var name: String { self == .claude ? "Claude Code" : "ChatGPT Codex" }
     private var folder: String { rawValue + "-plugin" }
     private var copy: URL { Settings.directory.appendingPathComponent(folder) }
     var isConnected: Bool { FileManager.default.fileExists(atPath: copy.appendingPathComponent(".connected").path) }
@@ -99,7 +99,7 @@ func linkCommand() {
 func runConnect(_ names: [String], connect: Bool) -> Int32 {
     let hosts = names.isEmpty ? Host.allCases.filter { !connect || $0.tool != nil } : names.compactMap(Host.init(rawValue:))
     guard hosts.count == (names.isEmpty ? hosts.count : names.count) else { printError("usage: signcode connect|disconnect [claude|codex]"); return 64 }
-    if hosts.isEmpty { print("Neither Claude Code nor Codex is on this Mac."); return 1 }
+    if hosts.isEmpty { print("Neither Claude Code nor ChatGPT Codex is on this Mac."); return 1 }
     var failed = false
     for h in hosts {
         if !connect { h.disconnect(); print("\(h.name): removed."); continue }
@@ -112,6 +112,6 @@ extension Host {
     /// What the person does next.
     var next: String {
         self == .claude ? "Open a new chat and click the hands button beside the message box."
-                        : "Restart Codex, choose Review hooks and approve SignCode, then type $sign in a new chat."
+                        : "Restart ChatGPT Codex, choose Review hooks and approve SignCode, then type $sign in a new chat."
     }
 }

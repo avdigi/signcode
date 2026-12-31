@@ -1,7 +1,7 @@
 {
   "name": "signcode",
-  "version": "0.4.0",
-  "description": "Sign to Codex in American Sign Language. Sign, click Done, and your words are in the message box.",
+  "version": "0.4.1",
+  "description": "Sign to ChatGPT Codex in American Sign Language. Sign, click Done, and your words are in the message box.",
   "author": {
     "name": "SignCode contributors"
   },

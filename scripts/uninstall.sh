@@ -15,4 +15,4 @@ for l in signcode signcode-edit; do
 done
 rm -rf "$APP"
 tccutil reset Camera dev.signcode.agent >/dev/null 2>&1 || true
-echo "SignCode removed. If you set VISUAL to signcode-edit for the Codex terminal app, remove that line from your shell profile."
+echo "SignCode removed. If you set VISUAL to signcode-edit for the ChatGPT Codex terminal app, remove that line from your shell profile."

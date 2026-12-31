@@ -1,9 +1,9 @@
 import Foundation
 import SignCodeCore
 
-let version = "0.4.0"
+let version = "0.4.1"
 let usage = """
-signcode \(version): sign to Claude Code and Codex in American Sign Language
+signcode \(version): sign to Claude Code and ChatGPT Codex in American Sign Language
 
   signcode setup                   open the setup window
   signcode connect [claude|codex]  add SignCode to them (both, if you name none)
@@ -11,10 +11,10 @@ signcode \(version): sign to Claude Code and Codex in American Sign Language
   signcode auth set|status|delete
   signcode doctor                  check the key, model, camera and install
 
-Used by Claude Code and Codex:
+Used by Claude Code and ChatGPT Codex:
   signcode session                 one signing session (JSON lines; docs/PROTOCOL.md)
-  signcode codex-hook, mcp         signing in the Codex app
-  signcode edit FILE               signing in the Codex terminal app (Ctrl+G)
+  signcode codex-hook, mcp         signing in the ChatGPT Codex app
+  signcode edit FILE               signing in the ChatGPT Codex terminal app (Ctrl+G)
 
 Video goes to Sign-Speak only while the camera is on.
 """

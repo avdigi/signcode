@@ -133,7 +133,7 @@ func runCodexSign(chat: String?) -> Never {
         var say: (String, String)?
         if !r.text.isEmpty {
             let whole = typed.isEmpty ? r.text : typed + TextJoin.separator(before: Substring(typed), inserting: r.text) + r.text
-            if !CodexBox.place(whole, chat: chat) { say = ("Your text is on the clipboard", "Codex couldn't be opened. Press Command-V in its message box.") }
+            if !CodexBox.place(whole, chat: chat) { say = ("Your text is on the clipboard", "ChatGPT Codex couldn't be opened. Press Command-V in its message box.") }
             else if !r.check.isEmpty { say = ("Please check your text", r.check) }
         } else if r.needsKey { say = ("SignCode needs a Sign-Speak key", "Open SignCode to add it.") }
         else { say = ("Nothing to put in the message box", r.problem) }

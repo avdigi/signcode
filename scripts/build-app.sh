@@ -49,7 +49,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleVersion</key><string>${VERSION}</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
   <key>LSUIElement</key><true/>
-  <key>NSCameraUsageDescription</key><string>SignCode uses the camera only while you are signing, to turn ASL into text for Claude Code or Codex. Video goes to Sign-Speak to be translated. SignCode doesn't save it.</string>
+  <key>NSCameraUsageDescription</key><string>SignCode uses the camera only while you are signing, to turn ASL into text for Claude Code or ChatGPT Codex. Video goes to Sign-Speak to be translated. SignCode doesn't save it.</string>
 </dict></plist>
 PLIST
 # With an ad-hoc signature, pin the designated requirement to the bundle id so
